@@ -1,0 +1,376 @@
+import {
+  DEFAULT_CATEGORY,
+  EXPLICIT_SCHEME_PATTERN,
+  HOST_WITH_PORT_PATTERN,
+  SAFE_FILENAME_PATTERN,
+} from './linksParser';
+
+/**
+ * Generates a compact, zero-dependency, OWASP-safe standalone HTML file
+ * that dynamically reads ./links.txt and loads icons from ./logos/.
+ * Validation patterns and defaults are injected directly from linksParser.ts
+ * so both runtimes share one source of truth.
+ */
+export function buildStandaloneHtml(fallbackLinksText: string): string {
+  const escapedFallback = JSON.stringify(fallbackLinksText)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+
+  const safeLogoPattern = JSON.stringify(SAFE_FILENAME_PATTERN.source);
+  const explicitSchemePattern = JSON.stringify(EXPLICIT_SCHEME_PATTERN.source);
+  const hostWithPortPattern = JSON.stringify(HOST_WITH_PORT_PATTERN.source);
+  const defaultCategory = JSON.stringify(DEFAULT_CATEGORY);
+
+  return `<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeven Linden Startpagina</title>
+  <link rel="icon" type="image/png" href="./assets/aistudio/ZLC-logo_531x531_29b35959.png" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #15803d;
+      --accent-soft: #dcfce7;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1117;
+        --surface: #131b24;
+        --border: #222e3c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #22c55e;
+        --accent-soft: #14532d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        url("./assets/aistudio/Zeven_Linden_briefpapier_Nieuw__1__5d4c38f8.png"),
+        url("./assets/aistudio/Zeven_Linden_briefpapier_Nieuw__1__5d4c38f8.png");
+      background-repeat: no-repeat;
+      background-position: right top;
+      background-size: auto 100%;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px 48px; }
+    header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-logo { width: 53px; height: 53px; margin-top: 0; border-radius: 0; object-fit: contain; display: block; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      margin: 24px 0;
+    }
+    .search {
+      flex: 1 1 280px; min-height: 44px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 0.95rem;
+    }
+    .search:focus-visible, .tab:focus-visible, .card:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      min-height: 40px; padding: 8px 14px; border-radius: 8px; font: inherit;
+      font-size: 0.875rem; font-weight: 500; cursor: pointer;
+    }
+    .tab[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--accent); color: #ffffff;
+    }
+    section { margin-top: 28px; }
+    section h2 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 600; }
+    .grid {
+      display: grid; gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    }
+    .card {
+      display: flex; align-items: center; gap: 14px; padding: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); text-decoration: none; color: inherit;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .logo {
+      width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+      object-fit: contain; background: var(--bg);
+    }
+    .fallback {
+      width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 700; font-size: 0.95rem;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .meta { min-width: 0; }
+    .title { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .desc { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty { padding: 36px 16px; text-align: center; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="brand-logo" src="./assets/aistudio/ZLC-logo_531x531_29b35959.png" alt="Zeven Linden College" />
+      <h1 class="sr-only">Zeven Linden Startpagina</h1>
+    </header>
+    <main>
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Zoek een app of categorie... (/)" aria-label="Zoek een app" />
+        <div id="tabs" class="tabs" role="group" aria-label="Categorieën"></div>
+      </div>
+      <div id="content"></div>
+    </main>
+  </div>
+  <script>
+    const FALLBACK_TEXT = ${escapedFallback};
+    const DEFAULT_CATEGORY = ${defaultCategory};
+    const SAFE_LOGO_RE = new RegExp(${safeLogoPattern});
+    const EXPLICIT_SCHEME_RE = new RegExp(${explicitSchemePattern});
+    const HOST_WITH_PORT_RE = new RegExp(${hostWithPortPattern});
+    let allApps = [];
+    let activeCategory = 'Alles';
+
+    function sanitizeTextField(raw) {
+      return raw.replace(/[\\r\\n]+/g, ' ').replace(/[|[\\]]/g, ' ').replace(/\\s+/g, ' ').trim();
+    }
+
+    function sanitizeAppName(raw) {
+      return sanitizeTextField(raw).replace(/^(?:#+|\\/\\/+)\s*/, '').trim();
+    }
+
+    function toSlug(value, fallback) {
+      const s = value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return s || fallback || 'sectie';
+    }
+
+    function sanitizeHttpUrl(raw) {
+      const t = raw.trim();
+      if (!t || t.startsWith('//')) return null;
+      const hasHttp = /^https?:\\/\\//i.test(t);
+      if (!hasHttp && EXPLICIT_SCHEME_RE.test(t) && !HOST_WITH_PORT_RE.test(t)) return null;
+      const c = hasHttp ? t : 'https://' + t;
+      try {
+        const u = new URL(c);
+        if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+        if (u.username || u.password || !u.hostname.includes('.')) return null;
+        return u.href;
+      } catch { return null; }
+    }
+
+    function sanitizeLogoSrc(raw) {
+      const t = raw.trim();
+      if (!t) return '';
+      if (/^https:\\/\\//i.test(t)) return sanitizeHttpUrl(t) || '';
+      const normalized = t.replace(/^\\.?\\/?logos\\//i, '');
+      if (normalized.includes('..') || !SAFE_LOGO_RE.test(normalized)) return '';
+      return './logos/' + encodeURIComponent(normalized);
+    }
+
+    function parseLinksText(text) {
+      const items = [];
+      let cat = DEFAULT_CATEGORY;
+      for (const raw of text.split(/\\r?\\n/)) {
+        const line = raw.trim();
+        if (!line || line.startsWith('#') || line.startsWith('//')) continue;
+        const m = /^\\[(.+)\\]$/.exec(line);
+        if (m) {
+          const heading = sanitizeTextField(m[1]);
+          if (heading) cat = heading;
+          continue;
+        }
+        const parts = line.split(line.includes('|') ? '|' : ';').map(s => s.trim());
+        const name = sanitizeAppName(parts[0] || '');
+        const url = sanitizeHttpUrl(parts[1] || '');
+        if (!name || !url) continue;
+        const logo = sanitizeLogoSrc(parts[2] || '');
+        const category = parts.length >= 5 ? (sanitizeTextField(parts[3]) || cat) : cat;
+        const description = parts.length >= 5
+          ? sanitizeTextField(parts.slice(4).join(' · '))
+          : sanitizeTextField(parts[3] || '');
+        items.push({ name, url, logo, category, description });
+      }
+      return items;
+    }
+
+    function getInitials(name) {
+      const w = name.trim().split(/\\s+/).filter(Boolean);
+      if (w.length === 0) return '?';
+      return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0].slice(0, 2).toUpperCase();
+    }
+
+    function extractDomain(validUrl) {
+      try {
+        const u = new URL(validUrl);
+        if (u.hostname === 'accounts.google.com') {
+          const target = u.searchParams.get('continue');
+          const safeTarget = target ? sanitizeHttpUrl(target) : null;
+          if (safeTarget) return new URL(safeTarget).hostname.replace(/^www\\./, '');
+        }
+        return u.hostname.replace(/^www\\./, '');
+      } catch { return ''; }
+    }
+
+    function createCard(app) {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = app.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+
+      const fallback = document.createElement('span');
+      fallback.className = 'fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.textContent = getInitials(app.name);
+
+      if (app.logo) {
+        const img = document.createElement('img');
+        img.className = 'logo';
+        img.src = app.logo;
+        img.alt = app.name + ' logo';
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => img.replaceWith(fallback));
+        a.appendChild(img);
+      } else {
+        a.appendChild(fallback);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const title = document.createElement('div');
+      title.className = 'title';
+      title.textContent = app.name;
+      const desc = document.createElement('div');
+      desc.className = 'desc';
+      desc.textContent = app.description || extractDomain(app.url);
+      meta.append(title, desc);
+      a.appendChild(meta);
+      return a;
+    }
+
+    function render() {
+      const query = document.getElementById('search').value.trim().toLowerCase();
+      const filtered = allApps.filter(app => {
+        const catOk = activeCategory === 'Alles' || app.category === activeCategory;
+        const qOk = !query || (app.name + ' ' + app.description + ' ' + app.category).toLowerCase().includes(query);
+        return catOk && qOk;
+      });
+
+      const container = document.getElementById('content');
+      container.replaceChildren();
+
+      if (filtered.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'empty';
+        p.textContent = 'Geen apps gevonden.';
+        container.appendChild(p);
+        return;
+      }
+
+      const groups = new Map();
+      for (const app of filtered) {
+        if (!groups.has(app.category)) groups.set(app.category, []);
+        groups.get(app.category).push(app);
+      }
+
+      for (const [cat, apps] of groups.entries()) {
+        const slug = toSlug(cat, 'categorie');
+        const headingId = 'heading-' + slug;
+        const sec = document.createElement('section');
+        sec.id = 'categorie-' + slug;
+        sec.setAttribute('aria-labelledby', headingId);
+        const h2 = document.createElement('h2');
+        h2.id = headingId;
+        h2.textContent = cat;
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        for (const app of apps) grid.appendChild(createCard(app));
+        sec.append(h2, grid);
+        container.appendChild(sec);
+      }
+    }
+
+    function renderTabs() {
+      const cats = ['Alles', ...new Set(allApps.map(a => a.category))];
+      const tabs = document.getElementById('tabs');
+      tabs.replaceChildren();
+      for (const cat of cats) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab';
+        btn.textContent = cat;
+        btn.setAttribute('aria-pressed', String(cat === activeCategory));
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderTabs();
+          render();
+        });
+        tabs.appendChild(btn);
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./links.txt', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        allApps = parseLinksText(await res.text());
+      } catch {
+        allApps = parseLinksText(FALLBACK_TEXT);
+      }
+      renderTabs();
+      render();
+    }
+
+    const searchInput = document.getElementById('search');
+    searchInput.addEventListener('input', render);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+    init();
+  </script>
+</body>
+</html>
+`;
+}
+
+/**
+ * Triggers a clean browser file download with automatic ObjectURL cleanup.
+ */
+export function downloadTextFile(filename: string, content: string, mimeType: string): void {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

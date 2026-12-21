@@ -1,0 +1,40 @@
+# Zeven Linden College — Startpagina voor leerlingen
+# Bewerk dit bestand op GitHub of upload een nieuw bestand via "Beheer".
+#
+# Formaat per regel (gescheiden door |):
+# Naam | URL | Logo-bestand in /logos/ | Korte omschrijving (optioneel)
+#
+# Gebruik [Categorienaam] op een eigen regel om apps te groeperen.
+# Regels die beginnen met # worden overgeslagen.
+
+[School & Rooster]
+Somtoday | https://somtoday.nl | somtoday.svg | Rooster, cijfers en huiswerk
+Zermelo | https://zlc.zportal.nl/ | zermelo.svg | Dagrooster en roosterwijzigingen
+Zeven Linden | https://zeven-linden.nl | zeven-linden.png | Schoolwebsite, nieuws en PTA's
+Jaaragenda | https://calendar.google.com/calendar/embed?src=zeven-linden.nl_v9jbflqmkdo5ruio6gb9ju4hl4%40group.calendar.google.com&ctz=Europe%2FAmsterdam | jaaragenda.svg | Vakanties, toetsweken en schoolactiviteiten
+
+[Google Workspace]
+Google Classroom | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://classroom.google.com/ | classroom.svg | Opdrachten en lesmateriaal
+Google Drive | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://drive.google.com/ | drive.svg | Bestanden opslaan en delen
+Gmail | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://mail.google.com/ | gmail.svg | Schoolmail lezen en versturen
+Google Documenten | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://docs.google.com/ | docs.svg | Verslagen en teksten schrijven
+Google Spreadsheets | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://sheets.google.com/ | sheets.svg | Rekenbladen, tabellen en grafieken
+Google Presentaties | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://slides.google.com/ | slides.svg | Presentaties maken
+Google Agenda | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://calendar.google.com/ | calendar.svg | Planning en deadlines
+Google Sites | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://sites.google.com/ | sites.svg | Websites en portfolio's bouwen
+Google Keep | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://keep.google.com/ | keep.svg | Notities en takenlijsten maken
+Google Meet | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://meet.google.com/ | meet.svg | Videobellen en online lessen
+
+[Leermiddelen]
+Noordhoff | https://mijn.noordhoff.nl | noordhoff.svg | Digitale lesmethodes en boeken
+Malmberg | https://www.malmberg.nl | malmberg.svg | Online leeromgeving en opdrachten
+ThiemeMeulenhoff | https://www.thiememeulenhoff.nl | thieme.svg | Lesmateriaal en oefentoetsen
+Learnbeat | https://www.learnbeat.nl | learnbeat.svg | Interactieve lesstof
+Numo | https://www.numo.nl | numo.svg | Taal en rekenen oefenen
+
+[Oefenen & Tools]
+StudyGo | https://studygo.com | studygo.svg | Woordjes en begrippen leren
+Kahoot! | https://kahoot.it | kahoot.svg | Quizzen in de klas
+Canva | https://www.canva.com | canva.svg | Posters en ontwerpen maken
+GeoGebra | https://www.geogebra.org | geogebra.svg | Wiskunde, grafieken en meetkunde
+Wikipedia | https://nl.wikipedia.org | wikipedia.svg | Informatie en bronnen opzoeken
