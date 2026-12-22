@@ -65,6 +65,13 @@ AppMachine | https://www.appmachine.com/ | appmachine.png | Zelf mobiele apps en
 p5.js Editor | https://editor.p5js.org/ | editorp5js.png | Creatief programmeren in JavaScript met directe visuele weergave
 Snap! | https://snap.berkeley.edu/snap/snap.html | snap.png | Visueel programmeren met codeblokken voor informatica en algoritmes
 MIT App Inventor | https://appinventor.mit.edu/ | mitappinventor.png | Zelf werkende smartphone-apps bouwen met visuele codeblokken
+NoiseCraft | https://noisecraft.app/ | noisecraft.png | Visueel geluid en muziek programmeren met synthesizers in de browser
+Webflow | https://webflow.com/ | webflow.png | Professionele websites visueel ontwerpen en bouwen zonder handmatig te coderen
 
-# Nieuwe subcategorieën voeg je toe met [Tools / Subcategorie], bijvoorbeeld:
-# [Tools / 3D ontwerpen]
+[Tools / 3D printing]
+SketchUp | https://edu.sketchup.com/app | sketchup.png | 3D-modellen en gebouwen ontwerpen in de browser (SketchUp for Schools)
+Onshape | https://cad.onshape.com/signin | onshape.png | Technisch en nauwkeurig 3D-CAD ontwerpen in de browser
+Tinkercad | https://www.tinkercad.com/ | tinkercad.png | Laagdrempelig 3D-modellen ontwerpen met basisvormen
+BlocksCAD | https://www.blockscad3d.com/editor/ | blockscad.png | 3D-modellen ontwerpen door middel van visuele codeblokken
+AstroPrint | https://cloud.astroprint.com/account/login | astroprint.png | Cloud-slicer en 3D-printerbeheer om modellen printklaar te maken
+Kiri:Moto | https://grid.space/kiri/ | kirimoto.png | Online slicer in de browser (G-code voor 3D-printers, laser en CNC)
