@@ -171,7 +171,7 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
     <div class="header-inner">
       <div class="header-copy">
         <h1 id="greeting">Welkom op de startpagina</h1>
-        <p class="header-subtitle">Alle online apps van Zeven Linden College overzichtelijk bij elkaar.</p>
+        <p class="header-subtitle">Alle online apps van het Zeven Linden College overzichtelijk bij elkaar.</p>
       </div>
       <img class="brand-logo" src="./assets/aistudio/ZLC-logo_531x531_29b35959.png" alt="Zeven Linden College" />
     </div>

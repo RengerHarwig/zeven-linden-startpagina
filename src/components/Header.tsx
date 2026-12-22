@@ -23,7 +23,7 @@ export function Header({ greeting, onResetView }: HeaderProps) {
             {greeting}, welkom op de startpagina
           </h1>
           <p className="mt-1.5 text-sm text-slate-600 sm:text-base dark:text-slate-400">
-            Alle online apps van Zeven Linden College overzichtelijk bij elkaar.
+            Alle online apps van het Zeven Linden College overzichtelijk bij elkaar.
           </p>
         </div>
 
