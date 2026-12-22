@@ -5,6 +5,7 @@ export interface PortalApp {
   domain: string;
   logo: string;
   category: string;
+  subcategory: string;
   description: string;
 }
 
@@ -156,6 +157,40 @@ export function sanitizeTextField(raw: string): string {
 }
 
 /**
+ * Splits a section heading such as "Tools / 3D ontwerpen" into main category and optional subcategory.
+ */
+export function parseCategoryHeading(raw: string): { category: string; subcategory: string } {
+  const cleaned = sanitizeTextField(raw);
+  if (!cleaned) {
+    return { category: DEFAULT_CATEGORY, subcategory: '' };
+  }
+
+  const slashIndex = cleaned.indexOf('/');
+  if (slashIndex === -1) {
+    return { category: cleaned, subcategory: '' };
+  }
+
+  const category = cleaned.slice(0, slashIndex).trim();
+  const subcategory = cleaned.slice(slashIndex + 1).trim();
+  if (!category) {
+    return { category: subcategory || DEFAULT_CATEGORY, subcategory: '' };
+  }
+
+  return { category, subcategory };
+}
+
+function formatCategoryHeading(category: string, subcategory: string): string {
+  return subcategory ? `${category} / ${subcategory}` : category;
+}
+
+function normalizeSectionKey(raw: string): string {
+  const { category, subcategory } = parseCategoryHeading(raw);
+  return subcategory
+    ? `${category.toLowerCase()}/${subcategory.toLowerCase()}`
+    : category.toLowerCase();
+}
+
+/**
  * Converts arbitrary text into a valid HTML5 ID slug without whitespace or special characters.
  */
 export function toSlug(value: string, fallback = 'item'): string {
@@ -200,7 +235,11 @@ export function appendAppToLinksText(
   const safeUrl = sanitizeHttpUrl(draft.url);
   if (!safeName || !safeUrl) return rawText;
 
-  const safeCategory = sanitizeTextField(draft.category) || DEFAULT_CATEGORY;
+  const parsedHeading = parseCategoryHeading(draft.category);
+  const safeCategoryHeading = formatCategoryHeading(
+    parsedHeading.category,
+    parsedHeading.subcategory,
+  );
   const formattedLine = formatAppLine({
     name: safeName,
     url: safeUrl,
@@ -209,11 +248,11 @@ export function appendAppToLinksText(
   });
 
   if (!rawText.trim()) {
-    return `[${safeCategory}]\n${formattedLine}\n`;
+    return `[${safeCategoryHeading}]\n${formattedLine}\n`;
   }
 
   const lines = rawText.split(/\r?\n/);
-  const targetKey = safeCategory.toLowerCase();
+  const targetKey = normalizeSectionKey(safeCategoryHeading);
 
   let sectionStart = -1;
   let sectionEnd = lines.length;
@@ -221,7 +260,7 @@ export function appendAppToLinksText(
   for (let i = 0; i < lines.length; i += 1) {
     const match = /^\[(.+)\]$/.exec(lines[i].trim());
     if (!match) continue;
-    const heading = sanitizeTextField(match[1]).toLowerCase();
+    const heading = normalizeSectionKey(match[1]);
     if (sectionStart === -1) {
       if (heading === targetKey) {
         sectionStart = i;
@@ -242,7 +281,7 @@ export function appendAppToLinksText(
   }
 
   const trimmedEnd = rawText.replace(/\s+$/, '');
-  return `${trimmedEnd}\n\n[${safeCategory}]\n${formattedLine}\n`;
+  return `${trimmedEnd}\n\n[${safeCategoryHeading}]\n${formattedLine}\n`;
 }
 
 /**
@@ -260,6 +299,7 @@ export function parseLinksText(content: string): ParseResult {
   const seenIds = new Map<string, number>();
 
   let currentCategory = DEFAULT_CATEGORY;
+  let currentSubcategory = '';
   const lines = content.split(/\r?\n/);
 
   lines.forEach((rawLine, index) => {
@@ -272,9 +312,10 @@ export function parseLinksText(content: string): ParseResult {
 
     const sectionMatch = /^\[(.+)\]$/.exec(line);
     if (sectionMatch) {
-      const heading = sanitizeTextField(sectionMatch[1]);
-      if (heading) {
-        currentCategory = heading;
+      const parsedHeading = parseCategoryHeading(sectionMatch[1]);
+      if (parsedHeading.category) {
+        currentCategory = parsedHeading.category;
+        currentSubcategory = parsedHeading.subcategory;
       }
       return;
     }
@@ -316,16 +357,25 @@ export function parseLinksText(content: string): ParseResult {
     }
 
     let category = currentCategory;
+    let subcategory = currentSubcategory;
     let description = '';
 
     if (parts.length >= 5) {
-      category = sanitizeTextField(parts[3]) || currentCategory;
+      const inlineCategory = sanitizeTextField(parts[3]);
+      if (inlineCategory) {
+        const parsedInline = parseCategoryHeading(inlineCategory);
+        category = parsedInline.category;
+        subcategory = parsedInline.subcategory;
+      }
       description = sanitizeTextField(parts.slice(4).join(' · '));
     } else if (parts.length === 4) {
       description = sanitizeTextField(parts[3]);
     }
 
-    const baseId = toSlug(`${category}-${name}`, `app-${lineNumber}`);
+    const baseId = toSlug(
+      subcategory ? `${category}-${subcategory}-${name}` : `${category}-${name}`,
+      `app-${lineNumber}`,
+    );
     const count = (seenIds.get(baseId) ?? 0) + 1;
     seenIds.set(baseId, count);
 
@@ -336,6 +386,7 @@ export function parseLinksText(content: string): ParseResult {
       domain: extractDomain(safeUrl),
       logo,
       category,
+      subcategory,
       description,
     });
   });

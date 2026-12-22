@@ -122,6 +122,7 @@ export default function App() {
         app.name.toLowerCase().includes(normalizedQuery) ||
         app.description.toLowerCase().includes(normalizedQuery) ||
         app.category.toLowerCase().includes(normalizedQuery) ||
+        app.subcategory.toLowerCase().includes(normalizedQuery) ||
         app.domain.toLowerCase().includes(normalizedQuery)
       );
     });
@@ -340,6 +341,7 @@ export default function App() {
                   title="Jouw favorieten"
                   apps={favoriteApps}
                   keyPrefix="fav-"
+                  groupBySubcategory={false}
                   favoriteSet={favoriteSet}
                   customLogos={customLogos}
                   onToggleFavorite={toggleFavorite}
@@ -378,6 +380,7 @@ export default function App() {
                       countSuffix
                       collapsible={isAccordionMode}
                       isExpanded={!isAccordionMode || resolvedOpenCategory === category}
+                      isSearching={Boolean(query.trim())}
                       onToggleExpand={() => handleToggleAccordion(category)}
                       favoriteSet={favoriteSet}
                       customLogos={customLogos}

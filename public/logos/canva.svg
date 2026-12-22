@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0891B2"/>
-  <path d="M41 24C38.5 20.8 34.8 19 30.8 19C23.7 19 18 24.8 18 32C18 39.2 23.7 45 30.8 45C35.2 45 39 42.9 41.3 39.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Canva">
+  <defs>
+    <linearGradient id="canva-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00C4CC"/>
+      <stop offset="55%" stop-color="#5A32FA"/>
+      <stop offset="100%" stop-color="#7D2AE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#canva-bg)"/>
+  <path
+    d="M42.8 39.2c-2.1 4.1-6.2 7.3-11.2 7.3-6.9 0-11.6-5.3-11.6-12.9 0-8.8 5.9-16.1 14-16.1 4.6 0 8.2 2.4 8.2 6.2 0 2.5-1.5 4.2-3.6 4.2-1.7 0-2.9-1.1-2.9-2.6 0-1.1.7-2 1.7-2.4-.7-.9-1.9-1.4-3.5-1.4-4.7 0-8.1 5.1-8.1 11.7 0 5.1 2.7 8.4 6.8 8.4 3.4 0 6.1-2.1 7.6-4.8.5-.9 1.6-1.1 2.4-.5.8.6 1 1.8.2 2.9z"
+    fill="#FFFFFF"
+  />
 </svg>

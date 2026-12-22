@@ -20,7 +20,7 @@ Somtoday | https://somtoday.nl | somtoday.png | Rooster, cijfers en huiswerk
 Zermelo | https://zlc.zportal.nl/ | zermelo.png | Dagrooster en roosterwijzigingen
 ```
 
-- Gebruik `[Categorienaam]` op een eigen regel om apps te groeperen.
+- Gebruik `[Categorienaam]` op een eigen regel om apps te groeperen, of `[Hoofdcategorie / Subcategorie]` (bijv. `[Tools / Coderen]`) voor subcategorieën met eigen subfilters.
 - Gebruik per app het formaat: `Naam | URL | bestandsnaam-logo | Korte omschrijving`.
 - Regels die beginnen met `#` zijn commentaar en worden genegeerd.
 - Als een logo ontbreekt, toont de pagina automatisch een net monogram-icoon.

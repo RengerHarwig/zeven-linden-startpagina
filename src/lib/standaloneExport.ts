@@ -113,6 +113,19 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
     .acc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .acc-meta { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
     .acc-panel { margin-top: 14px; }
+    .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .subtab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      min-height: 34px; padding: 5px 12px; border-radius: 8px; font: inherit;
+      font-size: 0.8rem; font-weight: 500; cursor: pointer;
+    }
+    .subtab[aria-pressed="true"] {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+    .subtab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .subgroup { margin-top: 18px; }
+    .subgroup:first-child { margin-top: 0; }
+    .subgroup h3 { margin: 0 0 10px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
     .grid {
       display: grid; gap: 14px;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -166,6 +179,7 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
     let allApps = [];
     let activeCategory = 'Alles';
     let openAccordionCategory = undefined;
+    const activeSubcategories = new Map();
 
     function sanitizeTextField(raw) {
       return raw.replace(/[\\r\\n]+/g, ' ').replace(/[|[\\]]/g, ' ').replace(/\\s+/g, ' ').trim();
@@ -203,16 +217,31 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
       return './logos/' + encodeURIComponent(normalized);
     }
 
+    function parseCategoryHeading(raw) {
+      const cleaned = sanitizeTextField(raw);
+      if (!cleaned) return { category: DEFAULT_CATEGORY, subcategory: '' };
+      const idx = cleaned.indexOf('/');
+      if (idx === -1) return { category: cleaned, subcategory: '' };
+      const category = cleaned.slice(0, idx).trim();
+      const subcategory = cleaned.slice(idx + 1).trim();
+      if (!category) return { category: subcategory || DEFAULT_CATEGORY, subcategory: '' };
+      return { category, subcategory };
+    }
+
     function parseLinksText(text) {
       const items = [];
       let cat = DEFAULT_CATEGORY;
+      let subcat = '';
       for (const raw of text.split(/\\r?\\n/)) {
         const line = raw.trim();
         if (!line || line.startsWith('#') || line.startsWith('//')) continue;
         const m = /^\\[(.+)\\]$/.exec(line);
         if (m) {
-          const heading = sanitizeTextField(m[1]);
-          if (heading) cat = heading;
+          const parsedHeading = parseCategoryHeading(m[1]);
+          if (parsedHeading.category) {
+            cat = parsedHeading.category;
+            subcat = parsedHeading.subcategory;
+          }
           continue;
         }
         const parts = line.split(line.includes('|') ? '|' : ';').map(s => s.trim());
@@ -220,11 +249,20 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
         const url = sanitizeHttpUrl(parts[1] || '');
         if (!name || !url) continue;
         const logo = sanitizeLogoSrc(parts[2] || '');
-        const category = parts.length >= 5 ? (sanitizeTextField(parts[3]) || cat) : cat;
+        let category = cat;
+        let subcategory = subcat;
+        if (parts.length >= 5) {
+          const inlineCat = sanitizeTextField(parts[3]);
+          if (inlineCat) {
+            const p = parseCategoryHeading(inlineCat);
+            category = p.category;
+            subcategory = p.subcategory;
+          }
+        }
         const description = parts.length >= 5
           ? sanitizeTextField(parts.slice(4).join(' · '))
           : sanitizeTextField(parts[3] || '');
-        items.push({ name, url, logo, category, description });
+        items.push({ name, url, logo, category, subcategory, description });
       }
       return items;
     }
@@ -289,7 +327,7 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
       const query = document.getElementById('search').value.trim().toLowerCase();
       const filtered = allApps.filter(app => {
         const catOk = activeCategory === 'Alles' || app.category === activeCategory;
-        const qOk = !query || (app.name + ' ' + app.description + ' ' + app.category).toLowerCase().includes(query);
+        const qOk = !query || (app.name + ' ' + app.description + ' ' + app.category + ' ' + app.subcategory).toLowerCase().includes(query);
         return catOk && qOk;
       });
 
@@ -364,11 +402,70 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
         }
 
         if (isExpanded) {
-          const grid = document.createElement('div');
-          grid.className = isAccordion ? 'grid acc-panel' : 'grid';
-          if (isAccordion) grid.id = panelId;
-          for (const app of apps) grid.appendChild(createCard(app));
-          sec.appendChild(grid);
+          const panel = document.createElement('div');
+          if (isAccordion) {
+            panel.id = panelId;
+            panel.className = 'acc-panel';
+          }
+
+          const hasSubs = apps.some(a => a.subcategory);
+          if (hasSubs) {
+            const subGroups = new Map();
+            for (const app of apps) {
+              const label = app.subcategory || DEFAULT_CATEGORY;
+              if (!subGroups.has(label)) subGroups.set(label, []);
+              subGroups.get(label).push(app);
+            }
+            const subNames = Array.from(subGroups.keys());
+            let selectedSub = activeSubcategories.get(cat) || 'Alles';
+            if (selectedSub !== 'Alles' && !subGroups.has(selectedSub)) {
+              selectedSub = 'Alles';
+              activeSubcategories.set(cat, 'Alles');
+            }
+
+            if (!query && subNames.length > 1) {
+              const subBar = document.createElement('div');
+              subBar.className = 'subtabs';
+              subBar.setAttribute('role', 'group');
+              subBar.setAttribute('aria-label', 'Subcategorieën binnen ' + cat);
+              for (const sub of ['Alles', ...subNames]) {
+                const subBtn = document.createElement('button');
+                subBtn.type = 'button';
+                subBtn.className = 'subtab';
+                subBtn.textContent = sub === 'Alles' ? 'Alle ' + cat.toLowerCase() : sub;
+                subBtn.setAttribute('aria-pressed', String(sub === selectedSub));
+                subBtn.addEventListener('click', () => {
+                  activeSubcategories.set(cat, sub);
+                  render();
+                });
+                subBar.appendChild(subBtn);
+              }
+              panel.appendChild(subBar);
+            }
+
+            const visibleSubs = (query || selectedSub === 'Alles')
+              ? Array.from(subGroups.entries())
+              : [[selectedSub, subGroups.get(selectedSub)]];
+
+            for (const [subName, subApps] of visibleSubs) {
+              const wrap = document.createElement('div');
+              wrap.className = 'subgroup';
+              const h3 = document.createElement('h3');
+              h3.textContent = subName + ' · ' + subApps.length;
+              const grid = document.createElement('div');
+              grid.className = 'grid';
+              for (const app of subApps) grid.appendChild(createCard(app));
+              wrap.append(h3, grid);
+              panel.appendChild(wrap);
+            }
+          } else {
+            const grid = document.createElement('div');
+            grid.className = 'grid';
+            for (const app of apps) grid.appendChild(createCard(app));
+            panel.appendChild(grid);
+          }
+
+          sec.appendChild(panel);
         }
         container.appendChild(sec);
       }

@@ -27,18 +27,44 @@ Google Sites | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&conti
 Google Keep | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://keep.google.com/ | keep.png | Notities en takenlijsten maken
 Google Meet | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://meet.google.com/ | meet.png | Videobellen en online lessen
 
-[Leermiddelen]
+[Lesmethodes]
 Noordhoff | https://mijn.noordhoff.nl | noordhoff.svg | Digitale lesmethodes en boeken
 Malmberg | https://www.malmberg.nl | malmberg.svg | Online leeromgeving en opdrachten
 ThiemeMeulenhoff | https://www.thiememeulenhoff.nl | thieme.svg | Lesmateriaal en oefentoetsen
 
-[Toetsen & Tools]
-Kahoot! | https://kahoot.it | kahoot.svg | Quizzen in de klas
-Canva | https://www.canva.com | canva.svg | Posters en ontwerpen maken
-GeoGebra | https://www.geogebra.org | geogebra.svg | Wiskunde, grafieken en meetkunde
-Wikipedia | https://nl.wikipedia.org | wikipedia.svg | Informatie en bronnen opzoeken
-TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm
+[Toetsen & Examens]
 Facet online | https://oefenexamensvo.nl/facet-openbaar-portaal/welkom | facet.png | Hier kan je digitale examens oefenen en maken in de Facet-omgeving
 Examensite | https://www.eindexamensite.nl | eindexamensite.png | Hier kan je zelf examens oefenen en examens maken die de docent heeft klaargezet
 Woots | https://app.woots.nl/users/sign_in | woots.png | Online platform voor Cito-toetsen en de kijk- en luistertoetsen van de talen
 Exam.net | https://exam.net/nl/ | exam-net.png | Hier staan de digitale proefwerken en schoolexamens
+TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm en digitale toetsen
+
+[Tools / Algemeen]
+Kahoot! | https://kahoot.it | kahoot.svg | Quizzen in de klas
+Canva | https://www.canva.com | canva.svg | Posters en ontwerpen maken
+Wikipedia | https://nl.wikipedia.org | wikipedia.svg | Informatie en bronnen opzoeken
+TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm en digitale toetsen
+
+[Tools / Wetenschap]
+GeoGebra | https://www.geogebra.org | geogebra.svg | Wiskunde, grafieken en meetkunde
+
+[Tools / Audiovisueel]
+WeVideo | https://www.wevideo.com/ | wevideo.png | Online video's en films bewerken
+CloudStopMotion | https://app.cloudstopmotion.com/v2/animate/dashboard/projects | cloudstopmotion.png | Stop-motionfilms maken met foto's
+Clipchamp | https://clipchamp.com/nl/ | clipchamp.png | Online video's en films bewerken
+Clideo | https://clideo.com/editor/ | clideo.png | Online video's en films bewerken
+Kapwing | https://www.kapwing.com/studio/editor | kapwing.png | Online video's en films bewerken
+Pixlr | https://pixlr.com/editor/ | pixlr.png | Foto's bewerken met lagen, filters en snelle retoucheertools
+Photopea | https://www.photopea.com/ | photopea.png | Uitgebreide fotobewerker in de browser (vergelijkbaar met Photoshop)
+Sketchpad | https://sketch.io/sketchpad/ | sketchpad.png | Digitaal tekenen, schetsen en illustraties maken met penselen
+Method Draw | https://editor.method.ac/ | method-draw.png | Eenvoudige vector- en SVG-tekeneditor voor logo's en vormen
+Sumo Paint | https://sumo.app/ | sumopaint.png | Digitaal schilderen en afbeeldingen bewerken met penselen en lagen
+
+[Tools / Development]
+AppMachine | https://www.appmachine.com/ | appmachine.png | Zelf mobiele apps en webapps bouwen zonder te programmeren
+p5.js Editor | https://editor.p5js.org/ | editorp5js.png | Creatief programmeren in JavaScript met directe visuele weergave
+Snap! | https://snap.berkeley.edu/snap/snap.html | snap.png | Visueel programmeren met codeblokken voor informatica en algoritmes
+MIT App Inventor | https://appinventor.mit.edu/ | mitappinventor.png | Zelf werkende smartphone-apps bouwen met visuele codeblokken
+
+# Nieuwe subcategorieën voeg je toe met [Tools / Subcategorie], bijvoorbeeld:
+# [Tools / 3D ontwerpen]

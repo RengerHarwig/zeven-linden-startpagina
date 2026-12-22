@@ -12,6 +12,7 @@ interface AppCardProps {
   isFavorite: boolean;
   customLogos: Record<string, CustomLogoEntry>;
   onToggleFavorite: (appId: string) => void;
+  titleAs?: 'h3' | 'h4';
 }
 
 const FALLBACK_PALETTES = [
@@ -36,6 +37,7 @@ export function AppCard({
   isFavorite,
   customLogos,
   onToggleFavorite,
+  titleAs: TitleTag = 'h3',
 }: AppCardProps) {
   const logoSrc = resolveLogoSrc(app.logo, customLogos, import.meta.env.BASE_URL);
   const [imageFailed, setImageFailed] = useState(false);
@@ -77,9 +79,9 @@ export function AppCard({
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <h3 className="truncate font-display text-[15px] font-semibold text-slate-900 transition-colors duration-150 group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-400">
+            <TitleTag className="truncate font-display text-[15px] font-semibold text-slate-900 transition-colors duration-150 group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-400">
               {app.name}
-            </h3>
+            </TitleTag>
             <ArrowUpRight
               aria-hidden="true"
               className="h-3.5 w-3.5 shrink-0 text-slate-400 opacity-0 transition-opacity duration-150 group-hover:opacity-100 dark:text-slate-500"
