@@ -12,7 +12,7 @@ Somtoday | https://somtoday.nl | somtoday.png | Rooster, cijfers en huiswerk
 Zermelo | https://zlc.zportal.nl/ | zermelo.png | Dagrooster en roosterwijzigingen
 Zeven Linden | https://zeven-linden.nl | zeven-linden.png | Schoolwebsite, nieuws en PTA's
 Jaaragenda | https://calendar.google.com/calendar/embed?src=zeven-linden.nl_v9jbflqmkdo5ruio6gb9ju4hl4%40group.calendar.google.com&ctz=Europe%2FAmsterdam | jaaragenda.png | Vakanties, toetsweken en schoolactiviteiten
-Inschrijven schoolactiviteit | https://schoolactiviteiten.duckdns.org/ | activiteiten.png | Inschrijven voor sportdagen, activiteitenweek en meer
+Schoolactiviteit | https://schoolactiviteiten.duckdns.org/ | activiteiten.png | Inschrijven voor schoolactiviteiten
 Wie is wie | https://docs.google.com/spreadsheets/d/1v7oJIgH4Lm9V7SYXvaYqf8_YnSUjYhI_ukPqv7v2TvE/edit?usp=drivesdk | wie-is-wie.png | Overzicht van medewerkers, vakken en functies
 
 [Google Workspace]
