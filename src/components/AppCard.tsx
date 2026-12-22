@@ -55,7 +55,7 @@ export function AppCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${app.name} openen in nieuw tabblad`}
-        className="flex min-w-0 flex-1 items-center gap-4 rounded-2xl p-4 pr-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+        className="flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
       >
         <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800/80">
           {showImage ? (
@@ -78,8 +78,8 @@ export function AppCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-1.5">
-            <TitleTag className="truncate font-display text-[15px] font-semibold text-slate-900 transition-colors duration-150 group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-400">
+          <div className="flex items-center gap-1.5 pr-8">
+            <TitleTag className="truncate font-display text-[15px] leading-snug font-semibold text-slate-900 transition-colors duration-150 group-hover:text-emerald-800 dark:text-slate-100 dark:group-hover:text-emerald-400">
               {app.name}
             </TitleTag>
             <ArrowUpRight
@@ -88,13 +88,12 @@ export function AppCard({
             />
           </div>
 
-          <p className="mt-0.5 truncate text-[13px] text-slate-600 dark:text-slate-400">
-            {app.description || app.domain}
-          </p>
-
           {app.description && (
-            <p className="mt-1 truncate text-[12px] text-slate-400 dark:text-slate-500">
-              {app.domain}
+            <p
+              title={app.description}
+              className="mt-1 line-clamp-2 text-[13px] leading-[1.35] text-slate-600 dark:text-slate-400"
+            >
+              {app.description}
             </p>
           )}
         </div>
@@ -110,7 +109,7 @@ export function AppCard({
             : `${app.name} toevoegen aan favorieten`
         }
         title={isFavorite ? 'Verwijder uit favorieten' : 'Voeg toe aan favorieten'}
-        className={`absolute top-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
+        className={`absolute top-1.5 right-1.5 flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
           isFavorite
             ? 'text-amber-500 hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/50'
             : 'text-slate-400 opacity-70 hover:bg-slate-100 hover:text-slate-700 hover:opacity-100 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200'

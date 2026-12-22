@@ -12,8 +12,8 @@ Somtoday | https://somtoday.nl | somtoday.png | Rooster, cijfers en huiswerk
 Zermelo | https://zlc.zportal.nl/ | zermelo.png | Dagrooster en roosterwijzigingen
 Zeven Linden | https://zeven-linden.nl | zeven-linden.png | Schoolwebsite, nieuws en PTA's
 Jaaragenda | https://calendar.google.com/calendar/embed?src=zeven-linden.nl_v9jbflqmkdo5ruio6gb9ju4hl4%40group.calendar.google.com&ctz=Europe%2FAmsterdam | jaaragenda.png | Vakanties, toetsweken en schoolactiviteiten
-Inschrijven schoolactiviteit | https://schoolactiviteiten.duckdns.org/ | activiteiten.png | Hier kan jij je inschrijven voor activiteiten: sportdagen, burgerschap, activiteitenweek en nog meer
-Wie is wie | https://docs.google.com/spreadsheets/d/1v7oJIgH4Lm9V7SYXvaYqf8_YnSUjYhI_ukPqv7v2TvE/edit?usp=drivesdk | wie-is-wie.png | Zoek je een medewerker van school en wil je weten welk vak of welke functie hij of zij heeft? Klik dan hier
+Inschrijven schoolactiviteit | https://schoolactiviteiten.duckdns.org/ | activiteiten.png | Inschrijven voor sportdagen, activiteitenweek en meer
+Wie is wie | https://docs.google.com/spreadsheets/d/1v7oJIgH4Lm9V7SYXvaYqf8_YnSUjYhI_ukPqv7v2TvE/edit?usp=drivesdk | wie-is-wie.png | Overzicht van medewerkers, vakken en functies
 
 [Google Workspace]
 Google Classroom | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://classroom.google.com/ | classroom.png | Opdrachten en lesmateriaal
@@ -33,17 +33,17 @@ Malmberg | https://www.malmberg.nl | malmberg.svg | Online leeromgeving en opdra
 ThiemeMeulenhoff | https://www.thiememeulenhoff.nl | thieme.svg | Lesmateriaal en oefentoetsen
 
 [Toetsen & Examens]
-Facet online | https://oefenexamensvo.nl/facet-openbaar-portaal/welkom | facet.png | Hier kan je digitale examens oefenen en maken in de Facet-omgeving
-Examensite | https://www.eindexamensite.nl | eindexamensite.png | Hier kan je zelf examens oefenen en examens maken die de docent heeft klaargezet
-Woots | https://app.woots.nl/users/sign_in | woots.png | Online platform voor Cito-toetsen en de kijk- en luistertoetsen van de talen
-Exam.net | https://exam.net/nl/ | exam-net.png | Hier staan de digitale proefwerken en schoolexamens
-TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm en digitale toetsen
+Facet online | https://oefenexamensvo.nl/facet-openbaar-portaal/welkom | facet.png | Digitale examens oefenen en maken in Facet
+Examensite | https://www.eindexamensite.nl | eindexamensite.png | Zelf examens oefenen en docentexamens maken
+Woots | https://app.woots.nl/users/sign_in | woots.png | Cito-toetsen en kijk- en luistertoetsen talen
+Exam.net | https://exam.net/nl/ | exam-net.png | Digitale proefwerken en schoolexamens
+TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst en digitale toetsen
 
 [Tools / Algemeen]
 Kahoot! | https://kahoot.it | kahoot.svg | Quizzen in de klas
 Canva | https://www.canva.com | canva.svg | Posters en ontwerpen maken
 Wikipedia | https://nl.wikipedia.org | wikipedia.svg | Informatie en bronnen opzoeken
-TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm en digitale toetsen
+TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst en digitale toetsen
 
 [Tools / Wetenschap]
 GeoGebra | https://www.geogebra.org | geogebra.svg | Wiskunde, grafieken en meetkunde
@@ -54,24 +54,24 @@ CloudStopMotion | https://app.cloudstopmotion.com/v2/animate/dashboard/projects 
 Clipchamp | https://clipchamp.com/nl/ | clipchamp.png | Online video's en films bewerken
 Clideo | https://clideo.com/editor/ | clideo.png | Online video's en films bewerken
 Kapwing | https://www.kapwing.com/studio/editor | kapwing.png | Online video's en films bewerken
-Pixlr | https://pixlr.com/editor/ | pixlr.png | Foto's bewerken met lagen, filters en snelle retoucheertools
-Photopea | https://www.photopea.com/ | photopea.png | Uitgebreide fotobewerker in de browser (vergelijkbaar met Photoshop)
-Sketchpad | https://sketch.io/sketchpad/ | sketchpad.png | Digitaal tekenen, schetsen en illustraties maken met penselen
-Method Draw | https://editor.method.ac/ | method-draw.png | Eenvoudige vector- en SVG-tekeneditor voor logo's en vormen
-Sumo Paint | https://sumo.app/ | sumopaint.png | Digitaal schilderen en afbeeldingen bewerken met penselen en lagen
+Pixlr | https://pixlr.com/editor/ | pixlr.png | Foto's bewerken met lagen, filters en retouche
+Photopea | https://www.photopea.com/ | photopea.png | Uitgebreide online fotobewerker (zoals Photoshop)
+Sketchpad | https://sketch.io/sketchpad/ | sketchpad.png | Digitaal tekenen en schetsen met penselen
+Method Draw | https://editor.method.ac/ | method-draw.png | Eenvoudige vector- en SVG-editor voor logo's
+Sumo Paint | https://sumo.app/ | sumopaint.png | Digitaal schilderen met penselen en lagen
 
 [Tools / Development]
-AppMachine | https://www.appmachine.com/ | appmachine.png | Zelf mobiele apps en webapps bouwen zonder te programmeren
-p5.js Editor | https://editor.p5js.org/ | editorp5js.png | Creatief programmeren in JavaScript met directe visuele weergave
-Snap! | https://snap.berkeley.edu/snap/snap.html | snap.png | Visueel programmeren met codeblokken voor informatica en algoritmes
-MIT App Inventor | https://appinventor.mit.edu/ | mitappinventor.png | Zelf werkende smartphone-apps bouwen met visuele codeblokken
-NoiseCraft | https://noisecraft.app/ | noisecraft.png | Visueel geluid en muziek programmeren met synthesizers in de browser
-Webflow | https://webflow.com/ | webflow.png | Professionele websites visueel ontwerpen en bouwen zonder handmatig te coderen
+AppMachine | https://www.appmachine.com/ | appmachine.png | Mobiele apps en webapps bouwen zonder code
+p5.js Editor | https://editor.p5js.org/ | editorp5js.png | Creatief programmeren in JavaScript met direct beeld
+Snap! | https://snap.berkeley.edu/snap/snap.html | snap.png | Visueel programmeren met codeblokken en algoritmes
+MIT App Inventor | https://appinventor.mit.edu/ | mitappinventor.png | Smartphone-apps bouwen met visuele codeblokken
+NoiseCraft | https://noisecraft.app/ | noisecraft.png | Geluid en muziek programmeren met synthesizers
+Webflow | https://webflow.com/ | webflow.png | Websites visueel ontwerpen en bouwen zonder code
 
 [Tools / 3D printing]
-SketchUp | https://edu.sketchup.com/app | sketchup.png | 3D-modellen en gebouwen ontwerpen in de browser (SketchUp for Schools)
-Onshape | https://cad.onshape.com/signin | onshape.png | Technisch en nauwkeurig 3D-CAD ontwerpen in de browser
+SketchUp | https://edu.sketchup.com/app | sketchup.png | 3D-modellen en gebouwen ontwerpen (SketchUp Schools)
+Onshape | https://cad.onshape.com/signin | onshape.png | Technisch en nauwkeurig 3D-CAD ontwerpen
 Tinkercad | https://www.tinkercad.com/ | tinkercad.png | Laagdrempelig 3D-modellen ontwerpen met basisvormen
-BlocksCAD | https://www.blockscad3d.com/editor/ | blockscad.png | 3D-modellen ontwerpen door middel van visuele codeblokken
-AstroPrint | https://cloud.astroprint.com/account/login | astroprint.png | Cloud-slicer en 3D-printerbeheer om modellen printklaar te maken
-Kiri:Moto | https://grid.space/kiri/ | kirimoto.png | Online slicer in de browser (G-code voor 3D-printers, laser en CNC)
+BlocksCAD | https://www.blockscad3d.com/editor/ | blockscad.png | 3D-modellen ontwerpen met visuele codeblokken
+AstroPrint | https://cloud.astroprint.com/account/login | astroprint.png | Cloud-slicer en 3D-printerbeheer voor 3D-prints
+Kiri:Moto | https://grid.space/kiri/ | kirimoto.png | Online slicer voor 3D-printers, laser en CNC

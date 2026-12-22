@@ -1,6 +1,6 @@
 # Zeven Linden Startpagina
 
-Moderne leerlingenstartpagina voor alle online apps en PWA's van het Zeven Linden College.
+Moderne leerlingenstartpagina voor alle online apps van het Zeven Linden College.
 
 > **Live startpagina (voor Google Admin Console / Chromebooks):**
 > [https://rengerharwig.github.io/zeven-linden-startpagina/](https://rengerharwig.github.io/zeven-linden-startpagina/)

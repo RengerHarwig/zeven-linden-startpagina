@@ -71,14 +71,24 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
     }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px 48px; }
     header {
-      display: flex; align-items: flex-start; justify-content: space-between;
-      gap: 16px;
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .brand-logo { width: 53px; height: 53px; margin-top: 0; border-radius: 0; object-fit: contain; display: block; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    .header-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
     }
+    .header-copy { flex: 1 1 auto; min-width: 0; padding: 14px 0; }
+    .header-inner h1 {
+      margin: 0; font-size: 2rem; font-weight: 700; line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .header-subtitle {
+      margin: 6px 0 0; font-size: 0.95rem; color: var(--muted);
+    }
+    .brand-logo { width: 53px; height: 53px; margin: 0 0 18px; border-radius: 0; object-fit: contain; display: block; flex-shrink: 0; align-self: flex-start; }
     .toolbar {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
       margin: 24px 0;
@@ -147,8 +157,8 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
       background: var(--accent-soft); color: var(--accent);
     }
     .meta { min-width: 0; }
-    .title { font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .desc { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .title { font-weight: 600; font-size: 0.95rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .desc { margin-top: 3px; font-size: 0.8125rem; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .empty { padding: 36px 16px; text-align: center; color: var(--muted); }
     @media (prefers-reduced-motion: reduce) {
       .card { transition: none; }
@@ -157,11 +167,16 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <header>
+    <div class="header-inner">
+      <div class="header-copy">
+        <h1 id="greeting">Welkom op de startpagina</h1>
+        <p class="header-subtitle">Alle online apps van Zeven Linden College overzichtelijk bij elkaar.</p>
+      </div>
       <img class="brand-logo" src="./assets/aistudio/ZLC-logo_531x531_29b35959.png" alt="Zeven Linden College" />
-      <h1 class="sr-only">Zeven Linden Startpagina</h1>
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
     <main>
       <div class="toolbar">
         <input id="search" class="search" type="search" placeholder="Zoek een app of categorie... (/)" aria-label="Zoek een app" />
@@ -273,18 +288,6 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
       return w.length > 1 ? (w[0][0] + w[1][0]).toUpperCase() : w[0].slice(0, 2).toUpperCase();
     }
 
-    function extractDomain(validUrl) {
-      try {
-        const u = new URL(validUrl);
-        if (u.hostname === 'accounts.google.com') {
-          const target = u.searchParams.get('continue');
-          const safeTarget = target ? sanitizeHttpUrl(target) : null;
-          if (safeTarget) return new URL(safeTarget).hostname.replace(/^www\\./, '');
-        }
-        return u.hostname.replace(/^www\\./, '');
-      } catch { return ''; }
-    }
-
     function createCard(app) {
       const a = document.createElement('a');
       a.className = 'card';
@@ -315,10 +318,14 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
       const title = document.createElement('div');
       title.className = 'title';
       title.textContent = app.name;
-      const desc = document.createElement('div');
-      desc.className = 'desc';
-      desc.textContent = app.description || extractDomain(app.url);
-      meta.append(title, desc);
+      meta.appendChild(title);
+      if (app.description) {
+        const desc = document.createElement('div');
+        desc.className = 'desc';
+        desc.textContent = app.description;
+        desc.title = app.description;
+        meta.appendChild(desc);
+      }
       a.appendChild(meta);
       return a;
     }
@@ -511,6 +518,9 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
         searchInput.focus();
       }
     });
+    const hour = new Date().getHours();
+    const greetingText = hour < 12 ? 'Goedemorgen' : hour < 18 ? 'Goedemiddag' : 'Goedenavond';
+    document.getElementById('greeting').textContent = greetingText + ', welkom op de startpagina';
     init();
   </script>
 </body>

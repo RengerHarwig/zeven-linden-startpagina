@@ -1,6 +1,6 @@
 {
   "name": "Zeven Linden Startpagina",
-  "description": "Moderne leerlingenstartpagina voor Zeven Linden College met online apps en PWA's, beheerbaar via tekstbestand en logomap.",
+  "description": "Moderne leerlingenstartpagina voor Zeven Linden College met online apps, beheerbaar via tekstbestand en logomap.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

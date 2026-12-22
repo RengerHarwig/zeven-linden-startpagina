@@ -175,81 +175,66 @@ export default function App() {
       </div>
 
       <Header
-        showAdmin={IS_ADMIN_ENABLED}
+        greeting={greeting}
         onResetView={() => {
           setQuery('');
           setActiveCategory(ALL_CATEGORY);
           setOpenAccordionCategory(undefined);
         }}
-        onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-5 pt-5 pb-16 sm:px-8">
         <section aria-labelledby="page-heading" className="pb-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h1
-                id="page-heading"
-                className="font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white"
-              >
-                {greeting}, welkom op de startpagina
-              </h1>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base dark:text-slate-400">
-                Alle online apps en PWA&apos;s van Zeven Linden College overzichtelijk bij elkaar.
-              </p>
-            </div>
-
-            <div className="flex w-full items-center gap-2.5 lg:max-w-md">
-              <div className="relative flex-1">
-                <Search
+          <div className="flex w-full items-center gap-2.5 sm:max-w-lg">
+            <div className="relative flex-1">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
+              />
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Zoek een app of vak…"
+                aria-label="Zoek een app of categorie"
+                className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white pr-10 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:border-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-700/30 dark:border-slate-800 dark:bg-[#131B24] dark:text-slate-100 dark:placeholder:text-slate-500"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Wis zoekopdracht"
+                  className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                >
+                  <X aria-hidden="true" className="h-4 w-4" />
+                </button>
+              ) : (
+                <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500"
-                />
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Zoek een app of vak…"
-                  aria-label="Zoek een app of categorie"
-                  className="min-h-[44px] w-full rounded-xl border border-slate-200 bg-white pr-10 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:border-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-700/30 dark:border-slate-800 dark:bg-[#131B24] dark:text-slate-100 dark:placeholder:text-slate-500"
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery('');
-                      searchInputRef.current?.focus();
-                    }}
-                    aria-label="Wis zoekopdracht"
-                    className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-                  >
-                    <X aria-hidden="true" className="h-4 w-4" />
-                  </button>
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 font-mono text-xs text-slate-400 sm:inline dark:text-slate-500"
-                  >
-                    /
-                  </span>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={isDark ? 'Schakel naar lichte weergave' : 'Schakel naar donkere weergave'}
-                title={isDark ? 'Lichte weergave' : 'Donkere weergave'}
-                className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-slate-800 dark:bg-[#131B24] dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
-              >
-                {isDark ? (
-                  <Sun aria-hidden="true" className="h-4 w-4" />
-                ) : (
-                  <Moon aria-hidden="true" className="h-4 w-4" />
-                )}
-              </button>
+                  className="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 font-mono text-xs text-slate-400 sm:inline dark:text-slate-500"
+                >
+                  /
+                </span>
+              )}
             </div>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Schakel naar lichte weergave' : 'Schakel naar donkere weergave'}
+              title={isDark ? 'Lichte weergave' : 'Donkere weergave'}
+              className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-slate-800 dark:bg-[#131B24] dark:text-slate-300 dark:hover:border-slate-700 dark:hover:text-white"
+            >
+              {isDark ? (
+                <Sun aria-hidden="true" className="h-4 w-4" />
+              ) : (
+                <Moon aria-hidden="true" className="h-4 w-4" />
+              )}
+            </button>
           </div>
 
           {IS_ADMIN_ENABLED && hasCustomDraft && (
