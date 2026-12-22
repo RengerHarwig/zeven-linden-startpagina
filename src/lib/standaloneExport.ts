@@ -53,6 +53,7 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
       }
     }
     * { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
     body {
       margin: 0;
       min-height: 100vh;
