@@ -16,16 +16,16 @@ Inschrijven schoolactiviteit | https://schoolactiviteiten.duckdns.org/ | activit
 Wie is wie | https://docs.google.com/spreadsheets/d/1v7oJIgH4Lm9V7SYXvaYqf8_YnSUjYhI_ukPqv7v2TvE/edit?usp=drivesdk | wie-is-wie.png | Zoek je een medewerker van school en wil je weten welk vak of welke functie hij of zij heeft? Klik dan hier
 
 [Google Workspace]
-Google Classroom | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://classroom.google.com/ | classroom.svg | Opdrachten en lesmateriaal
-Google Drive | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://drive.google.com/ | drive.svg | Bestanden opslaan en delen
-Gmail | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://mail.google.com/ | gmail.svg | Schoolmail lezen en versturen
-Google Documenten | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://docs.google.com/ | docs.svg | Verslagen en teksten schrijven
-Google Spreadsheets | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://sheets.google.com/ | sheets.svg | Rekenbladen, tabellen en grafieken
-Google Presentaties | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://slides.google.com/ | slides.svg | Presentaties maken
-Google Agenda | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://calendar.google.com/ | calendar.svg | Planning en deadlines
-Google Sites | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://sites.google.com/ | sites.svg | Websites en portfolio's bouwen
-Google Keep | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://keep.google.com/ | keep.svg | Notities en takenlijsten maken
-Google Meet | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://meet.google.com/ | meet.svg | Videobellen en online lessen
+Google Classroom | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://classroom.google.com/ | classroom.png | Opdrachten en lesmateriaal
+Google Drive | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://drive.google.com/ | drive.png | Bestanden opslaan en delen
+Gmail | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://mail.google.com/ | gmail.png | Schoolmail lezen en versturen
+Google Documenten | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://docs.google.com/ | docs.png | Verslagen en teksten schrijven
+Google Spreadsheets | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://sheets.google.com/ | sheets.png | Rekenbladen, tabellen en grafieken
+Google Presentaties | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://slides.google.com/ | slides.png | Presentaties maken
+Google Agenda | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://calendar.google.com/ | calendar.png | Planning en deadlines
+Google Sites | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://sites.google.com/ | sites.png | Websites en portfolio's bouwen
+Google Keep | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://keep.google.com/ | keep.png | Notities en takenlijsten maken
+Google Meet | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://meet.google.com/ | meet.png | Videobellen en online lessen
 
 [Leermiddelen]
 Noordhoff | https://mijn.noordhoff.nl | noordhoff.svg | Digitale lesmethodes en boeken
@@ -38,3 +38,7 @@ Canva | https://www.canva.com | canva.svg | Posters en ontwerpen maken
 GeoGebra | https://www.geogebra.org | geogebra.svg | Wiskunde, grafieken en meetkunde
 Wikipedia | https://nl.wikipedia.org | wikipedia.svg | Informatie en bronnen opzoeken
 TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm
+Facet online | https://oefenexamensvo.nl/facet-openbaar-portaal/welkom | facet.png | Hier kan je digitale examens oefenen en maken in de Facet-omgeving
+Examensite | https://www.eindexamensite.nl | eindexamensite.png | Hier kan je zelf examens oefenen en examens maken die de docent heeft klaargezet
+Woots | https://app.woots.nl/users/sign_in | woots.png | Online platform voor Cito-toetsen en de kijk- en luistertoetsen van de talen
+Exam.net | https://exam.net/nl/ | exam-net.png | Hier staan de digitale proefwerken en schoolexamens
