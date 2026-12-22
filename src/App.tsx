@@ -45,6 +45,9 @@ export default function App() {
 
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>(ALL_CATEGORY);
+  const [openAccordionCategory, setOpenAccordionCategory] = useState<string | null | undefined>(
+    undefined,
+  );
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -134,6 +137,24 @@ export default function App() {
     return Array.from(groups.entries());
   }, [filteredApps]);
 
+  const isAccordionMode = activeCategory === ALL_CATEGORY && !query.trim() && groupedApps.length > 1;
+  const firstCategory = groupedApps[0]?.[0] ?? null;
+  const resolvedOpenCategory =
+    openAccordionCategory === undefined
+      ? firstCategory
+      : openAccordionCategory === null
+        ? null
+        : groupedApps.some(([cat]) => cat === openAccordionCategory)
+          ? openAccordionCategory
+          : firstCategory;
+
+  const handleToggleAccordion = (category: string) => {
+    setOpenAccordionCategory((current) => {
+      const effective = current === undefined ? firstCategory : current;
+      return effective === category ? null : category;
+    });
+  };
+
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#F6F8FA] text-slate-900 dark:bg-[#0B1117] dark:text-slate-100">
       <div
@@ -157,6 +178,7 @@ export default function App() {
         onResetView={() => {
           setQuery('');
           setActiveCategory(ALL_CATEGORY);
+          setOpenAccordionCategory(undefined);
         }}
         onOpenAdmin={() => setIsAdminOpen(true)}
       />
@@ -255,7 +277,12 @@ export default function App() {
                 <button
                   key={option.key}
                   type="button"
-                  onClick={() => setActiveCategory(option.key)}
+                  onClick={() => {
+                    setActiveCategory(option.key);
+                    if (option.key === ALL_CATEGORY) {
+                      setOpenAccordionCategory(undefined);
+                    }
+                  }}
                   aria-pressed={isSelected}
                   className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 ${
                     isSelected
@@ -271,7 +298,7 @@ export default function App() {
           </div>
         </section>
 
-        <div id="apps-overzicht" className="space-y-10">
+        <div id="apps-overzicht" className={isAccordionMode ? 'space-y-3.5' : 'space-y-10'}>
           {isLoading && !activeRawText ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true">
               {Array.from({ length: 8 }).map((_, index) => (
@@ -349,6 +376,9 @@ export default function App() {
                       title={category}
                       apps={apps}
                       countSuffix
+                      collapsible={isAccordionMode}
+                      isExpanded={!isAccordionMode || resolvedOpenCategory === category}
+                      onToggleExpand={() => handleToggleAccordion(category)}
                       favoriteSet={favoriteSet}
                       customLogos={customLogos}
                       onToggleFavorite={toggleFavorite}

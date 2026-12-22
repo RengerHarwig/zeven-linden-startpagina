@@ -8,10 +8,12 @@
 # Regels die beginnen met # worden overgeslagen.
 
 [School & Rooster]
-Somtoday | https://somtoday.nl | somtoday.svg | Rooster, cijfers en huiswerk
-Zermelo | https://zlc.zportal.nl/ | zermelo.svg | Dagrooster en roosterwijzigingen
+Somtoday | https://somtoday.nl | somtoday.png | Rooster, cijfers en huiswerk
+Zermelo | https://zlc.zportal.nl/ | zermelo.png | Dagrooster en roosterwijzigingen
 Zeven Linden | https://zeven-linden.nl | zeven-linden.png | Schoolwebsite, nieuws en PTA's
-Jaaragenda | https://calendar.google.com/calendar/embed?src=zeven-linden.nl_v9jbflqmkdo5ruio6gb9ju4hl4%40group.calendar.google.com&ctz=Europe%2FAmsterdam | jaaragenda.svg | Vakanties, toetsweken en schoolactiviteiten
+Jaaragenda | https://calendar.google.com/calendar/embed?src=zeven-linden.nl_v9jbflqmkdo5ruio6gb9ju4hl4%40group.calendar.google.com&ctz=Europe%2FAmsterdam | jaaragenda.png | Vakanties, toetsweken en schoolactiviteiten
+Inschrijven schoolactiviteit | https://schoolactiviteiten.duckdns.org/ | activiteiten.png | Hier kan jij je inschrijven voor activiteiten: sportdagen, burgerschap, activiteitenweek en nog meer
+Wie is wie | https://docs.google.com/spreadsheets/d/1v7oJIgH4Lm9V7SYXvaYqf8_YnSUjYhI_ukPqv7v2TvE/edit?usp=drivesdk | wie-is-wie.png | Zoek je een medewerker van school en wil je weten welk vak of welke functie hij of zij heeft? Klik dan hier
 
 [Google Workspace]
 Google Classroom | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&continue=https://classroom.google.com/ | classroom.svg | Opdrachten en lesmateriaal
@@ -29,12 +31,10 @@ Google Meet | https://accounts.google.com/ServiceLogin?hd=zeven-linden.nl&contin
 Noordhoff | https://mijn.noordhoff.nl | noordhoff.svg | Digitale lesmethodes en boeken
 Malmberg | https://www.malmberg.nl | malmberg.svg | Online leeromgeving en opdrachten
 ThiemeMeulenhoff | https://www.thiememeulenhoff.nl | thieme.svg | Lesmateriaal en oefentoetsen
-Learnbeat | https://www.learnbeat.nl | learnbeat.svg | Interactieve lesstof
-Numo | https://www.numo.nl | numo.svg | Taal en rekenen oefenen
 
-[Oefenen & Tools]
-StudyGo | https://studygo.com | studygo.svg | Woordjes en begrippen leren
+[Toetsen & Tools]
 Kahoot! | https://kahoot.it | kahoot.svg | Quizzen in de klas
 Canva | https://www.canva.com | canva.svg | Posters en ontwerpen maken
 GeoGebra | https://www.geogebra.org | geogebra.svg | Wiskunde, grafieken en meetkunde
 Wikipedia | https://nl.wikipedia.org | wikipedia.svg | Informatie en bronnen opzoeken
+TextAid | https://ws.readspeaker.com/a/wasp/app/8 | textaid.png | Voorleesfunctie voor tekst op het scherm

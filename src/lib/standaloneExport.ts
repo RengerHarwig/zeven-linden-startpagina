@@ -100,8 +100,19 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
     .tab[aria-pressed="true"] {
       background: var(--accent); border-color: var(--accent); color: #ffffff;
     }
-    section { margin-top: 28px; }
+    section { margin-top: 20px; }
     section h2 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 600; }
+    .acc-heading { margin: 0; }
+    .acc-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font: inherit; font-size: 1rem;
+      font-weight: 600; text-align: left; cursor: pointer;
+    }
+    .acc-btn[aria-expanded="true"] { border-color: var(--accent); }
+    .acc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .acc-meta { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+    .acc-panel { margin-top: 14px; }
     .grid {
       display: grid; gap: 14px;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -154,6 +165,7 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
     const HOST_WITH_PORT_RE = new RegExp(${hostWithPortPattern});
     let allApps = [];
     let activeCategory = 'Alles';
+    let openAccordionCategory = undefined;
 
     function sanitizeTextField(raw) {
       return raw.replace(/[\\r\\n]+/g, ' ').replace(/[|[\\]]/g, ' ').replace(/\\s+/g, ' ').trim();
@@ -298,19 +310,66 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
         groups.get(app.category).push(app);
       }
 
-      for (const [cat, apps] of groups.entries()) {
+      const entries = Array.from(groups.entries());
+      const isAccordion = activeCategory === 'Alles' && !query && entries.length > 1;
+      const firstCat = entries[0] ? entries[0][0] : null;
+      const resolvedOpen =
+        openAccordionCategory === undefined
+          ? firstCat
+          : openAccordionCategory === null
+            ? null
+            : groups.has(openAccordionCategory)
+              ? openAccordionCategory
+              : firstCat;
+
+      for (const [cat, apps] of entries) {
         const slug = toSlug(cat, 'categorie');
         const headingId = 'heading-' + slug;
+        const panelId = headingId + '-panel';
+        const isExpanded = !isAccordion || resolvedOpen === cat;
         const sec = document.createElement('section');
         sec.id = 'categorie-' + slug;
         sec.setAttribute('aria-labelledby', headingId);
-        const h2 = document.createElement('h2');
-        h2.id = headingId;
-        h2.textContent = cat;
-        const grid = document.createElement('div');
-        grid.className = 'grid';
-        for (const app of apps) grid.appendChild(createCard(app));
-        sec.append(h2, grid);
+
+        if (isAccordion) {
+          const h2 = document.createElement('h2');
+          h2.id = headingId;
+          h2.className = 'acc-heading';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'acc-btn';
+          btn.setAttribute('aria-expanded', String(isExpanded));
+          btn.setAttribute('aria-controls', panelId);
+          const label = document.createElement('span');
+          label.textContent = cat + ' · ';
+          const count = document.createElement('span');
+          count.className = 'acc-meta';
+          count.textContent = apps.length + (apps.length === 1 ? ' app' : ' apps');
+          label.appendChild(count);
+          const arrow = document.createElement('span');
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.textContent = isExpanded ? '▴' : '▾';
+          btn.append(label, arrow);
+          btn.addEventListener('click', () => {
+            openAccordionCategory = resolvedOpen === cat ? null : cat;
+            render();
+          });
+          h2.appendChild(btn);
+          sec.appendChild(h2);
+        } else {
+          const h2 = document.createElement('h2');
+          h2.id = headingId;
+          h2.textContent = cat;
+          sec.appendChild(h2);
+        }
+
+        if (isExpanded) {
+          const grid = document.createElement('div');
+          grid.className = isAccordion ? 'grid acc-panel' : 'grid';
+          if (isAccordion) grid.id = panelId;
+          for (const app of apps) grid.appendChild(createCard(app));
+          sec.appendChild(grid);
+        }
         container.appendChild(sec);
       }
     }
@@ -327,6 +386,7 @@ export function buildStandaloneHtml(fallbackLinksText: string): string {
         btn.setAttribute('aria-pressed', String(cat === activeCategory));
         btn.addEventListener('click', () => {
           activeCategory = cat;
+          if (cat === 'Alles') openAccordionCategory = undefined;
           renderTabs();
           render();
         });

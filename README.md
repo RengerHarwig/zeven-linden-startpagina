@@ -16,8 +16,8 @@ Alle links en logo's staan gescheiden van de code in twee plekken:
 
 ```txt
 [School & Rooster]
-Somtoday | https://somtoday.nl | somtoday.svg | Rooster, cijfers en huiswerk
-Zermelo | https://zlc.zportal.nl/ | zermelo.svg | Dagrooster en roosterwijzigingen
+Somtoday | https://somtoday.nl | somtoday.png | Rooster, cijfers en huiswerk
+Zermelo | https://zlc.zportal.nl/ | zermelo.png | Dagrooster en roosterwijzigingen
 ```
 
 - Gebruik `[Categorienaam]` op een eigen regel om apps te groeperen.
