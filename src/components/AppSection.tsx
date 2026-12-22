@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import {
   ALL_CATEGORY,
@@ -20,6 +20,7 @@ interface AppSectionProps {
   isExpanded?: boolean;
   isSearching?: boolean;
   groupBySubcategory?: boolean;
+  headerAction?: ReactNode;
   onToggleExpand?: () => void;
   favoriteSet: Set<string>;
   customLogos: Record<string, CustomLogoEntry>;
@@ -37,6 +38,7 @@ export function AppSection({
   isExpanded = true,
   isSearching = false,
   groupBySubcategory = true,
+  headerAction,
   onToggleExpand,
   favoriteSet,
   customLogos,
@@ -130,19 +132,22 @@ export function AppSection({
           </button>
         </h2>
       ) : (
-        <div className="mb-4 flex items-baseline gap-2">
-          <h2
-            id={headingId}
-            className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100"
-          >
-            {title}
-          </h2>
-          <span aria-hidden="true" className="text-xs text-slate-400">
-            ·
-          </span>
-          <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-            {countLabel}
-          </span>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-baseline gap-2">
+            <h2
+              id={headingId}
+              className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100"
+            >
+              {title}
+            </h2>
+            <span aria-hidden="true" className="text-xs text-slate-400">
+              ·
+            </span>
+            <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
+              {countLabel}
+            </span>
+          </div>
+          {headerAction}
         </div>
       )}
 

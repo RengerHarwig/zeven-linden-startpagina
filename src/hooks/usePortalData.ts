@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  clearFavoritesQueryParam,
+  readFavoritesFromUrl,
+} from '../lib/favoritesSync';
+import {
   buildAssetUrl,
   IS_ADMIN_ENABLED,
   parseLinksText,
@@ -60,10 +64,13 @@ export function usePortalData() {
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<string[]>(readStoredFavorites);
+  const [pendingUrlFavorites, setPendingUrlFavorites] = useState<string[] | null>(null);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
   const [isDark, setIsDark] = useState<boolean>(readInitialTheme);
   const [customLogos, setCustomLogos] = useState<Record<string, CustomLogoEntry>>({});
 
   const customLogosRef = useRef<Record<string, CustomLogoEntry>>({});
+  const hasProcessedUrlFavRef = useRef(false);
   const activeRawText = draftLinksText ?? serverLinksText;
 
   useEffect(() => {
@@ -113,6 +120,46 @@ export function usePortalData() {
 
   const parsed = useMemo(() => parseLinksText(activeRawText), [activeRawText]);
 
+  // Process ?fav= bookmark/QR sync parameter once apps are loaded
+  useEffect(() => {
+    if (hasProcessedUrlFavRef.current || parsed.items.length === 0) return;
+    hasProcessedUrlFavRef.current = true;
+
+    const incoming = readFavoritesFromUrl();
+    if (!incoming) return;
+
+    const validIds = new Set(parsed.items.map((item) => item.id));
+    const validIncoming = incoming.filter((id) => validIds.has(id));
+
+    if (validIncoming.length === 0) {
+      clearFavoritesQueryParam();
+      return;
+    }
+
+    const currentValid = favorites.filter((id) => validIds.has(id));
+    const currentSet = new Set(currentValid);
+    const isSame =
+      validIncoming.length === currentSet.size &&
+      validIncoming.every((id) => currentSet.has(id));
+
+    if (isSame) {
+      clearFavoritesQueryParam();
+      return;
+    }
+
+    if (currentValid.length === 0) {
+      setFavorites(validIncoming);
+      writeStorage(STORAGE_KEYS.favorites, JSON.stringify(validIncoming));
+      setSyncNotice(
+        `${validIncoming.length} ${validIncoming.length === 1 ? 'favoriet' : 'favorieten'} geladen via je persoonlijke link.`,
+      );
+      clearFavoritesQueryParam();
+      return;
+    }
+
+    setPendingUrlFavorites(validIncoming);
+  }, [parsed.items, favorites]);
+
   const categories = useMemo(() => {
     const seen = new Set<string>();
     const ordered: string[] = [];
@@ -132,6 +179,11 @@ export function usePortalData() {
     [parsed.items, favoriteSet],
   );
 
+  const validFavoriteIds = useMemo(
+    () => favoriteApps.map((app) => app.id),
+    [favoriteApps],
+  );
+
   const customLogoNames = useMemo(
     () => Object.values(customLogos).map((entry) => entry.name).sort(),
     [customLogos],
@@ -145,6 +197,32 @@ export function usePortalData() {
       writeStorage(STORAGE_KEYS.favorites, JSON.stringify(next));
       return next;
     });
+  };
+
+  const applyPendingFavorites = (mode: 'merge' | 'replace') => {
+    if (!pendingUrlFavorites) return;
+    const next =
+      mode === 'merge'
+        ? Array.from(new Set([...favorites, ...pendingUrlFavorites]))
+        : pendingUrlFavorites;
+    setFavorites(next);
+    writeStorage(STORAGE_KEYS.favorites, JSON.stringify(next));
+    setSyncNotice(
+      mode === 'merge'
+        ? 'Favorieten uit de link zijn samengevoegd met je huidige lijst.'
+        : `${pendingUrlFavorites.length} ${pendingUrlFavorites.length === 1 ? 'favoriet' : 'favorieten'} overgenomen uit de link.`,
+    );
+    setPendingUrlFavorites(null);
+    clearFavoritesQueryParam();
+  };
+
+  const dismissPendingFavorites = () => {
+    setPendingUrlFavorites(null);
+    clearFavoritesQueryParam();
+  };
+
+  const dismissSyncNotice = () => {
+    setSyncNotice(null);
   };
 
   const updateLinksText = (nextText: string) => {
@@ -182,11 +260,17 @@ export function usePortalData() {
     categories,
     favoriteSet,
     favoriteApps,
+    validFavoriteIds,
+    pendingUrlFavorites,
+    syncNotice,
     isDark,
     toggleTheme: () => setIsDark((prev) => !prev),
     customLogos,
     customLogoNames,
     toggleFavorite,
+    applyPendingFavorites,
+    dismissPendingFavorites,
+    dismissSyncNotice,
     updateLinksText,
     uploadLogos,
     resetToDefault,

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Moon, Search, Star, Sun, X } from 'lucide-react';
+import { Moon, QrCode, Search, Star, Sun, X } from 'lucide-react';
 import { AdminDrawer } from './components/AdminDrawer';
 import { AppSection } from './components/AppSection';
+import { FavoritesSyncModal } from './components/FavoritesSyncModal';
 import { Header } from './components/Header';
 import { usePortalData } from './hooks/usePortalData';
 import {
@@ -33,11 +34,17 @@ export default function App() {
     categories,
     favoriteSet,
     favoriteApps,
+    validFavoriteIds,
+    pendingUrlFavorites,
+    syncNotice,
     isDark,
     toggleTheme,
     customLogos,
     customLogoNames,
     toggleFavorite,
+    applyPendingFavorites,
+    dismissPendingFavorites,
+    dismissSyncNotice,
     updateLinksText,
     uploadLogos,
     resetToDefault,
@@ -49,6 +56,7 @@ export default function App() {
     undefined,
   );
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isSyncOpen, setIsSyncOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const greeting = useMemo(getGreeting, []);
@@ -74,7 +82,7 @@ export default function App() {
   // Keyboard shortcut "/" focuses search when no input is focused
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
-      if (isAdminOpen || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isAdminOpen || isSyncOpen || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       const isEditable =
         target?.tagName === 'INPUT' ||
@@ -89,7 +97,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleShortcut);
     return () => window.removeEventListener('keydown', handleShortcut);
-  }, [isAdminOpen]);
+  }, [isAdminOpen, isSyncOpen]);
 
   const filterOptions = useMemo(() => {
     const options: Array<{ key: string; label: string; isFavorites?: boolean }> = [
@@ -237,6 +245,58 @@ export default function App() {
             </button>
           </div>
 
+          {pendingUrlFavorites && (
+            <div
+              role="status"
+              className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-100"
+            >
+              <span>
+                Deze link bevat {pendingUrlFavorites.length}{' '}
+                {pendingUrlFavorites.length === 1 ? 'favoriet' : 'favorieten'}. Wil je ze samenvoegen met je huidige lijst of vervangen?
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => applyPendingFavorites('merge')}
+                  className="min-h-[34px] rounded-lg bg-emerald-700 px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                >
+                  Samenvoegen
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyPendingFavorites('replace')}
+                  className="min-h-[34px] rounded-lg border border-emerald-700/40 bg-white px-3 py-1 text-xs font-medium text-emerald-900 transition-colors hover:bg-emerald-100/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-emerald-500/40 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-emerald-950/60"
+                >
+                  Vervangen
+                </button>
+                <button
+                  type="button"
+                  onClick={dismissPendingFavorites}
+                  className="min-h-[34px] rounded-lg px-2.5 py-1 text-xs font-medium text-emerald-900/80 underline-offset-4 hover:underline dark:text-emerald-200/80"
+                >
+                  Negeren
+                </button>
+              </div>
+            </div>
+          )}
+
+          {syncNotice && (
+            <div
+              role="status"
+              className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/90 px-4 py-2.5 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-100"
+            >
+              <span>{syncNotice}</span>
+              <button
+                type="button"
+                onClick={dismissSyncNotice}
+                aria-label="Sluit melding"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-emerald-800 hover:bg-emerald-100 dark:text-emerald-200 dark:hover:bg-emerald-900/50"
+              >
+                <X aria-hidden="true" className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
           {IS_ADMIN_ENABLED && hasCustomDraft && (
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-2.5 text-xs text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
               <span>
@@ -320,6 +380,22 @@ export default function App() {
             </div>
           ) : (
             <>
+              {activeCategory === FAVORITES_CATEGORY && !query.trim() && favoriteApps.length > 0 && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm text-slate-600 dark:text-slate-400">
+                    Neem je favorieten mee naar een ander apparaat zonder account.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsSyncOpen(true)}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-700/50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-slate-700 dark:bg-[#131B24]/90 dark:text-slate-200 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
+                  >
+                    <QrCode aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>Synchroniseer favorieten</span>
+                  </button>
+                </div>
+              )}
+
               {activeCategory === ALL_CATEGORY && !query.trim() && favoriteApps.length > 0 && (
                 <AppSection
                   headingId="heading-favorites"
@@ -327,6 +403,16 @@ export default function App() {
                   apps={favoriteApps}
                   keyPrefix="fav-"
                   groupBySubcategory={false}
+                  headerAction={
+                    <button
+                      type="button"
+                      onClick={() => setIsSyncOpen(true)}
+                      className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-emerald-700/50 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:border-slate-800 dark:bg-[#131B24]/85 dark:text-slate-300 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300"
+                    >
+                      <QrCode aria-hidden="true" className="h-3.5 w-3.5" />
+                      <span>Synchroniseer</span>
+                    </button>
+                  }
                   favoriteSet={favoriteSet}
                   customLogos={customLogos}
                   onToggleFavorite={toggleFavorite}
@@ -411,6 +497,12 @@ export default function App() {
           )}
         </div>
       </footer>
+
+      <FavoritesSyncModal
+        isOpen={isSyncOpen}
+        favoriteIds={validFavoriteIds}
+        onClose={() => setIsSyncOpen(false)}
+      />
 
       {IS_ADMIN_ENABLED && (
         <AdminDrawer
